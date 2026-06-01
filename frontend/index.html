@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Empleados</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header>
+        <h1>🏢 Gestión de Empleados</h1>
+        <button class="btn btn-primary" onclick="abrirModal()">+ Nuevo Empleado</button>
+    </header>
+
+    <div class="container">
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="stat-total">0</div>
+                <div class="label">Total Empleados</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="stat-activos">0</div>
+                <div class="label">Activos</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="stat-salario">$0</div>
+                <div class="label">Salario Promedio</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Empleados</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Puesto</th>
+                        <th>Departamento</th>
+                        <th>Salario</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-empleados">
+                    <tr>
+                        <td colspan="7" class="empty">Cargando...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <h2 id="modal-titulo">Nuevo Empleado</h2>
+            <input type="hidden" id="emp-id" />
+            <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" id="emp-nombre" placeholder="Ej: Juan Pérez" />
+            </div>
+            <div class="form-group">
+                <label>Puesto</label>
+                <input type="text" id="emp-puesto" placeholder="Ej: Desarrollador" />
+            </div>
+            <div class="form-group">
+                <label>Departamento</label>
+                <input type="text" id="emp-departamento" placeholder="Ej: Tecnología" />
+            </div>
+            <div class="form-group">
+                <label>Salario</label>
+                <input type="number" id="emp-salario" placeholder="Ej: 3500" />
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn btn-success" onclick="guardarEmpleado()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
